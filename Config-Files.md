@@ -16,9 +16,9 @@ Description of the fields in the server config file:
     who want to bring their own database.
 - `contentDirectories`: An array of library sources ( on disk ) that the server will scan for game and platforms
   - `path`: The path to the directory for this source
-  - `storageType`: An identifier that marks which [Library Structure](../Library-Structure) the source follows
-- `igdb`: The configuration for using the [IGDB Metadata Provider](../Metadata-Providers#igdb)
-- `steam`: The configuration for using the [Steam integration](../Third-Party-Integrations#steam)
+  - `storageType`: An identifier that marks which [Library Structure](./Library-Structure) the source follows
+- `igdb`: The configuration for using the [IGDB Metadata Provider](./Metadata-Providers#igdb)
+- `steam`: The configuration for using the [Steam integration](./Third-Party-Integrations#steam)
 
 Here is an example server config file:
 
@@ -56,7 +56,7 @@ Description of the fields in the client config file:
   - `port`: the ( optional ) port the server is accepting connections on
     ( e.g. `80` for http connections, `443` for https and `5101` for local connections ).
     Defaults to `5101`
-  - `standalone`: a boolean value representing whether or not [standalone mode](../Installation#standalone-mode) is active
+  - `standalone`: a boolean value representing whether or not [standalone mode](./Installation#standalone-mode) is active
 - `config`:
   - `clientInfo`
     - `id`: client identifier for the active client, defaults to `-1` for anonymous usage ( such as via the web client )

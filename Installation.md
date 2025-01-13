@@ -1,5 +1,5 @@
 > [!TIP]
-> After installation, make sure to check out the [Quickstart guide](../Quick-Start) to get
+> After installation, make sure to check out the [Quickstart guide](./Quick-Start) to get
 > up and running quickly.
 
 > [!CAUTION]
@@ -13,7 +13,7 @@
 
 ### Library Structure
 
-Ensure your library is organized in a way that Retrom can understand. See the [Library Structure](../Library-Structure) page for more information.
+Ensure your library is organized in a way that Retrom can understand. See the [Library Structure](./Library-Structure) page for more information.
 
 ### Metadata Providers
 
@@ -46,7 +46,7 @@ A server will be spun up on your local machine when you start the client.
 > host your library on a dedicated server at a later date.
 
 If you are interested in this mode, you can skip to the [Client](#client) section. Make sure to follow the
-[Quickstart guide](../Quick-Start) after you have installed the client.
+[Quickstart guide](./Quick-Start) after you have installed the client.
 
 2. Standard Mode (Recommended)
 
@@ -59,8 +59,8 @@ centralized Retrom server to host their library.
 > [!NOTE]
 > Requirements
 >
-> - A game library that is organized in [a way that Retrom can understand](../Library-Structure)
-> - API keys for [metadata providers](../Metadata-Providers) (optional, but required for metadata)
+> - A game library that is organized in [a way that Retrom can understand](./Library-Structure)
+> - API keys for [metadata providers](./Metadata-Providers) (optional, but required for metadata)
 > - Docker + Docker Compose (optional, but recommended), OR [Cargo](https://crates.io/)
 > - A PostgreSQL database (optional, if you want to bring your own)
 
@@ -68,7 +68,7 @@ centralized Retrom server to host their library.
 > The server can be _optionally_ configured via a config file. **The server config can also be
 > managed from the client, which is the recommended approach!**
 >
-> Read more at the [Config Files](../Config-Files#server-config) page
+> Read more at the [Config Files](./Config-Files#server-config) page
 
 There are two ways to run the server:
 
@@ -171,4 +171,4 @@ The following may help you differentiate between the different versions:
 - `*-x64.deb` files are for Linux (Debian-based distros)
 - `*-x64.rpm` files are for Linux (Red Hat-based distros)
 
-Make sure to read the [Quickstart guide](../Quick-Start) to get up and running quickly!
+Make sure to read the [Quickstart guide](./Quick-Start) to get up and running quickly!
