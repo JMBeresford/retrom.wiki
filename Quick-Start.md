@@ -4,7 +4,7 @@
 
 ## Installation
 
-Follow the [installation instructions](../Installation) first to get Retrom up and running, if you have not already.
+Follow the [installation instructions](./Installation) first to get Retrom up and running, if you have not already.
 
 ## First Time Setup
 
