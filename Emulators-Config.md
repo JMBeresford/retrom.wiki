@@ -11,7 +11,7 @@ to specify the command line arguments (if any) that the emulator should use when
 To add an emulator you can click on the `Emulators > Manage Emulators` menu item. You will be presented
 with a UI that allows you to add, edit and remove emulators:
 
-![Manage Emulators](todo.png)
+![manage emulators](https://github.com/user-attachments/assets/5d1cd07b-f89f-4662-a3c8-c8fb29a96014)
 
 ### Emulator Fields
 
@@ -25,7 +25,11 @@ with a UI that allows you to add, edit and remove emulators:
   - _Disk Image_: Save game data is stored in a disk image. This is similar to the _File System Directory_ strategy, but the
     save data is generally not traversable by your file manager. This could represent a memory card, or an internal hard drive.
     Some common emulators that follow this strategy are: PCSX2, Xemu, etc.
-- **Executable**: The path to the emulator executable/program on your local system.
+
+In order to use the emulator on this specific client, you need to point Retrom to the executable. This can be done in the
+`configuration` tab:
+
+![config tab](https://github.com/user-attachments/assets/42f3ef70-6c6b-4304-9f47-cacea060853c)
 
 ## Adding an Emulator Profile
 
@@ -36,7 +40,7 @@ with a UI that allows you to add, edit and remove emulator profiles:
 > Sometimes you may want to have more than one profile for a given emulator. For example, you may want to have a profile
 > for each platform that the emulator supports. Or, you may want to have a _Fullscreen_ profile and a _Windowed_ profile.
 
-![Manage Profiles](todo.png)
+![manage profiles](https://github.com/user-attachments/assets/8a273261-82b7-45cf-8bea-096d83326615)
 
 ### Profile Fields
 
