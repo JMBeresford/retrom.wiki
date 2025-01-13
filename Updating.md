@@ -12,7 +12,7 @@ through updating the server and the client(s) you use to interact with it.
 
 > [!TIP]
 > It is recommended to use Docker Compose to coordinate your retrom service and, optionally, database containers. Check out
-> the [Example](../../README.md#docker-recommended) in the README for more information.
+> the [Example](./Installation#docker) in the installation instructions for more information.
 
 If you are running the server via Docker, you can update the server by simply pulling the latest image from the registry and
 re-creating the container. All data is persisted in the database, so you won't lose any of your library data so long as you
@@ -30,7 +30,7 @@ only remove the service container.
    ```sh
    docker rm retrom # or whatever you named your container
    ```
-4. Recreate the container, see the [Installation instructions](./Installation.md#docker) for more information on how to do this.
+4. Recreate the container, see the [Installation instructions](./Installation#docker) for more information on how to do this.
 
 ## Updating the Client
 
