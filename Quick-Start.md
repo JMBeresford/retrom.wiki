@@ -91,6 +91,6 @@ After the job is complete, your client will look something like this:
 > [!NOTE]
 > You may need to restart your client to see all the metadata changes reflected.
 
-![Metadata Downloaded Screenshot](./final.png)
+![image](https://github.com/user-attachments/assets/a10ef21c-83cb-4339-a342-6daa0259f080)
 
 Make sure you [tell Retrom about your emulators](./Emulators-Config) and then get gaming!
