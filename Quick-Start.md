@@ -1,10 +1,10 @@
 > [!TIP]
-> After you have completed this guide, you may want to check out the [other docs](https://github.com/JMBeresford/retrom/wiki) to
+> After you have completed this guide, you may want to check out the [other docs](..) to
 > configure the rest of your Retrom experience.
 
 ## Installation
 
-Follow the [installation instructions](./Installation.md) first to get Retrom up and running, if you have not already.
+Follow the [installation instructions](../Installation) first to get Retrom up and running, if you have not already.
 
 ## First Time Setup
 
@@ -80,7 +80,7 @@ if they are not fully accurate.
 
 > [!TIP]
 > This requires the service to have been properly configured to use the metadata providers. If you are unsure, check the
-> [service configuration](../../README.md#server) section of the README.
+> [service configuration](../Config-Files#server-config) section of the README.
 
 You can also manually map your platforms to the correct metadata by accessing the `Platforms > Match Platforms` menu item.
 This will allow you to select the correct platform identifier for each _platform directory_ in your library. This will
@@ -93,4 +93,4 @@ After the job is complete, your client will look something like this:
 
 ![Metadata Downloaded Screenshot](./final.png)
 
-Make sure you [tell Retrom about your emulators](./Emulators-Config.md) and then get gaming!
+Make sure you [tell Retrom about your emulators](../Emulators-Config) and then get gaming!
