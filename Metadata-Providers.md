@@ -9,4 +9,4 @@ instructions [here](https://api-docs.igdb.com/#account-creation).
 
 Once you have credentials, add them to your configuration via the `File > Configuration` menu item:
 
-![screenshot](todo.png)
+![image](https://github.com/user-attachments/assets/a525b115-ab10-43ed-a74c-cec967ce7434)
