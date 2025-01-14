@@ -110,11 +110,9 @@ services:
       - 5101:5101
       - 3000:3000 # to access the web client
     volumes:
-      - /home/minecraft_steve/library1:/library1 # directory containing your first library
-      - /home/minecraft_steve/library2:/library2 # directory containing your second library
-      - /home/minecraft_steve/config_dir:/config/ # OPTIONAL: directory containing your config file
-    environment:
-      - RETROM_CONFIG=/app/config/config.json # OPTIONAL: in-container path to your config file
+      - /home/minecraft_steve/library1:/app/library1 # directory containing your first library
+      - /home/minecraft_steve/library2:/app/library2 # directory containing your second library
+      - /home/minecraft_steve/config_dir:/app/config/ # OPTIONAL: directory containing your config file
 ```
 
 You can then run `docker-compose up` in the directory containing your `docker-compose.yml` file to start the service.
