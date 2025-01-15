@@ -75,7 +75,7 @@ docker compose cp retrom:/app/data/ /path/to/backup/on/local/machine
 
 ### Client
 
-Client configuration and data files are stored in your OS's configuration directory. You can find them in the following locations:
+Client configuration and data files are stored in OS-specific directories. You can find them in the following locations:
 
 - **Windows**: `%APPDATA%\roaming\com.retrom.client` and `%APPDATA%\local\com.retrom.client`
 - **Linux**: `~/.config/com.retrom.client`, or `~/.local/share/com.retrom.client` -- generally, `$XDG_CONFIG_HOME` and `$XDG_DATA_HOME` are respected
