@@ -38,3 +38,45 @@ The client has an auto-update feature built in. When you start the client, it wi
 them if any are available. If you have disabled this feature, are using an incompatible client build ( e.g. `rpm` or `deb` bundles),
 or want to manually check for updates, you can do so by downloading the latest release from the
 [Releases](https://github.com/jmberesford/retrom/releases) page.
+
+## Backing up your configuration and data
+
+Generally speaking, you should not need to back up your configurations, as client configurations are stored in the server database
+and server configurations should be stored in a persistent volume. However, in the event that you need to back up your configurations,
+the following locations are where you should look:
+
+### Server
+
+If you are running the server via docker, and are using _bind mounts_ for your config and data directories, you will find your files
+on your host machine in the directory you specified in your `docker-compose.yml` file.
+
+If you are using a _volume_ for your config and data directories, you will want to copy the data from the container.
+You can copy to your host machine with the following command(s):
+
+Assume the following docker-compose.yml file ( see the [Installation instructions](./Installation#docker) for more information ):
+
+```yaml
+services:
+  retrom:
+    # ... other service stuff
+    volumes:
+      - retrom-config:/app/config/
+      - retrom-data:/app/data/
+
+volumes:
+  retrom-data:
+  retrom-config:
+```
+
+```sh
+docker compose cp retrom:/app/config/ /path/to/backup/on/local/machine
+docker compose cp retrom:/app/data/ /path/to/backup/on/local/machine
+```
+
+### Client
+
+Client configuration and data files are stored in your OS's configuration directory. You can find them in the following locations:
+
+- **Windows**: `%APPDATA%\roaming\com.retrom.client` and `%APPDATA%\local\com.retrom.client`
+- **Linux**: `~/.config/com.retrom.client`, or `~/.local/share/com.retrom.client` -- generally, `$XDG_CONFIG_HOME` and `$XDG_DATA_HOME` are respected
+- **macOS**: `~/Library/Application Support/com.retrom.client`

@@ -93,10 +93,15 @@ This is done using docker volumes.
 
 Let's assume we have libraries at `/home/minecraft_steve/library1/` and at `/home/minecraft_steve/library2/` on the host machine.
 We need to provide access to these directories in the docker container. We can provide a map from these locations to
-paths in the docker container by specifying the volumes in the `docker-compose.yml` file.
+paths in the docker container by specifying them as [bind mounts](https://docs.docker.com/engine/storage/bind-mounts/)
+in the `docker-compose.yml` file.
 
 If you want to be able to interact with the config file on your host machine, you will also need to map to the
-`/config/` directory in the container.
+`/app/config/` directory in the container. This is optional, and generally not recommended unless you know what you are doing.
+As such, the example below will use a regular docker volume to persist the config and data directories.
+
+> [!TIP]
+> Read more about docker volumes [here](https://docs.docker.com/storage/volumes/).
 
 Here is a minimal example `docker-compose.yml` file:
 
@@ -110,9 +115,15 @@ services:
       - 5101:5101
       - 3000:3000 # to access the web client
     volumes:
-      - /home/minecraft_steve/library1:/app/library1 # directory containing your first library
-      - /home/minecraft_steve/library2:/app/library2 # directory containing your second library
-      - /home/minecraft_steve/config_dir:/app/config/ # OPTIONAL: directory containing your config file
+      - /home/minecraft_steve/library1:/app/library1 # {directory containing your first library}:{path in container}
+      - /home/minecraft_steve/library2:/app/library2 # {directory containing your second library}:path in container
+      - ... # add more volumes for more libraries as needed
+      - retrom-config:/app/config/
+      - retrom-data:/app/data/
+
+volumes:
+  retrom-data: # to persist data
+  retrom-config: # to persist config
 ```
 
 You can then run `docker-compose up` in the directory containing your `docker-compose.yml` file to start the service.
