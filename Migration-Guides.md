@@ -14,7 +14,34 @@ retain your data:
 1. Access the container's `/app/data` directory, either via shell access to the container or on the host machine if using a
    bind mount ( [see the installation docs for more info](./Installation#docker) )
 
-2. Move _all_ files and directories from `/app/data` to `/app/data/db`, creating the new directory if needed. ( currently, the data directory is used exclusively by the DB -- but this is subject to change )
+2. If you have already updated, you may see a `db/` directory in the `/app/data` directory. If so, remove the entire
+   `db/` directory and its contents. ( e.g. `rm -rf /app/data/db` )
+
+3. Move _all_ files and directories from `/app/data` to `/app/data/db`, creating the new directory if needed.
+   ( currently, the data directory is used exclusively by the DB -- but this is subject to change )
+
+   ex:
+
+   **before**:
+
+   ```devicetree
+   app/
+     data/
+       PG_VERSION
+       base
+       ...
+   ```
+
+   **after**:
+
+   ```devicetree
+   app/
+     data/
+       db/
+         PG_VERSION
+         base
+         ...
+   ```
 
 > [!WARNING]
 > Note that the container still expects the `/app/data` directory to be present as a volume, so you should not alter the volume definition
