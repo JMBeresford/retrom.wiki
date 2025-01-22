@@ -65,7 +65,7 @@ configuration menu ( `File > Configuration` ):
 
 ![image](https://github.com/user-attachments/assets/5df452f0-c08d-46f4-a721-9198791411d2)
 
-Check out the [README](https://github.com/JMBeresford/retrom#library-structure) to learn more about the options for the Structure option. Once your sources are added, and any invalid defaults are dealt with, you can initialize the library.
+Check out the [Library Structure Docs](./Library-Structure) to learn more about the options for the Structure option. Once your sources are added, and any invalid defaults are dealt with, you can initialize the library.
 
 To initialize your library, you can access the `Library > Update Library` menu item. This will scan the filesystem
 that your service is running on and add any games/platforms it finds to your library. Your client will then look something
@@ -80,7 +80,7 @@ if they are not fully accurate.
 
 > [!TIP]
 > This requires the service to have been properly configured to use the metadata providers. If you are unsure, check the
-> [service configuration](./Config-Files#server-config) section of the README.
+> [Metadata Providers Docs](./Metadata-Providers)
 
 You can also manually map your platforms to the correct metadata by accessing the `Platforms > Match Platforms` menu item.
 This will allow you to select the correct platform identifier for each _platform directory_ in your library. This will

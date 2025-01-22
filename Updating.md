@@ -18,6 +18,23 @@ If you are running the server via Docker, you can update the server by simply pu
 re-creating the container. All data is persisted in the database, so you won't lose any of your library data so long as you
 only remove the service container.
 
+If you are using a compose file, you can update the server with the following steps:
+
+1. Pull the latest image:
+   ```sh
+   docker compose pull
+   ```
+2. Recreate the container:
+   ```sh
+   docker compose up --force-recreate --build -d
+   ```
+3. Remove the old image:
+   ```sh
+   docker image prune -f
+   ```
+
+Or, if using docker w/o compose:
+
 1. Pull the latest image:
    ```sh
    docker pull ghcr.io/jmberesford/retrom-service:latest
