@@ -8,6 +8,8 @@ Some values are only used internally, and will not necessarily be documented her
 
 # Server Config
 
+Server config files will be found in `/app/config/` in your docker container -- or on your host machine as defined in your bind mount, if using one ( see [installation docs](https://github.com/JMBeresford/retrom/wiki/Installation#docker) for more info on this )
+
 Description of the fields in the server config file:
 
 - `connection`
@@ -44,6 +46,12 @@ Here is an example server config file:
 ```
 
 # Client Config
+
+Client config files will be in OS-dependant locations:
+
+- Windows: `APP_DATA/roaming/com.retrom.app`
+- MacOS: `$HOME/Library/Application Support/com.retrom.app`
+- Linux: `$XDG_CONFIG_HOME/com.retrom.app` or `$HOME/.config/com.retrom.app`
 
 In particular, there should be **no reason** to directly modify this file.
 All client preferences should be managed via the menus therein.
