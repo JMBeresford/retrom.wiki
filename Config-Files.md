@@ -49,7 +49,7 @@ Here is an example server config file:
 
 Client config files will be in OS-dependant locations:
 
-- Windows: `APP_DATA/roaming/com.retrom.app`
+- Windows: `$APP_DATA/roaming/com.retrom.app`
 - MacOS: `$HOME/Library/Application Support/com.retrom.app`
 - Linux: `$XDG_CONFIG_HOME/com.retrom.app` or `$HOME/.config/com.retrom.app`
 
