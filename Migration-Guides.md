@@ -6,6 +6,49 @@ the [Updating](./Updating) guide.
 
 ### Docker Changes
 
+#### Permissions Changes
+Retrom now handles docker permissions in a more standard and flexible fashion. If you encounter permissions issues such as
+
+```
+Could not execute usermod, is the container not running as root?
+If rootless mode is enabled, use the --user flag to specify a user with the correct permissions
+for your host system. So long as the user and group IDs are the same in the container as they are
+on the host, you can *probably* ignore resulting permission errors.
+Retrom may not work correctly if the user and group IDs are not set correctly!!!
+```
+
+make sure of the following:
+
+- You are not running the container as a non-root user ( generally, you should omit *any* `user` directives when running the container )
+  - The container must run as root initially to ensure that file permissions for Retrom's internals are updated and correct
+  - The entrypoint of the container will ultimately run the server as a __non-root__ user, after doing the above
+- If you have bind-mounted volumes that have certain restrictions on your host machine, make sure you pass env vars `PUID` and `PGID` to make the server run under those id's ( see example below )
+
+For example, if your library folder `/my/library` on your host machine ( let's assume a unix system here ) is only accessible by your current user:
+
+Find your user's IDs with:
+
+```sh
+id
+
+# or `id {user}` for some other user
+```
+
+Note the `uid` and `gid` ( let's assume `1000` and `1000` here ) from that output, and use it in your docker-compose.yml like so:
+
+```yml
+services:
+  retrom:
+    # user: DO NOT INCLUDE THIS
+    environment:
+      PUID: 1000 # the uid
+      PGID: 1000 # the gid
+    volumes:
+      - /my/library:/app/library
+```
+
+
+#### Volume Changes
 The directory for the embedded database in the retrom Docker container has changed from `/app/data` to `/app/data/db`.
 This was done in order to better organize the data directory and because the DB requires specific permissions on its own directory. For those
 using the embedded DB prior to this version, you may notice that your data has been "lost". You can follow these steps to ensure that you
