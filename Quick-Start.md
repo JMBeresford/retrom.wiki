@@ -1,12 +1,76 @@
+## Installation
+
+### No dedicated server needed
+
+> [!TIP]
+> If you find yourself questioning whether or not you *want* a dedicated server ( or are not familiar with docker )
+> then you probably don't want to bother with setting one up.
+
+If you are **not** planning to host a dedicated Retrom server, then you can
+[download the latest client](https://github.com/JMBeresford/retrom/releases/latest) and move straight
+to [first time setup](#first-time-setup)!
+
+### Using a dedicated server
+
+If you **do** plan to host a dedicated Retrom server, you should probably refer to the [installation instructions](./Installation)
+for more detailed instructions. This quick start guide will be showcasing the simplest possible setup using *docker*, which should
+serve most people just fine!
+
+#### Prerequisites
+
+1. Ensure you have [docker](https://docs.docker.com/get-started/get-docker/) installed along with the compose plugin.
+2. Optionally, but recommended for simplicity, install the [compose plugin](https://docs.docker.com/compose/install/)
+3. A game library that is in a [folder structure that Retrom understands](./Library-Structure)
+
+#### Spin up the container
+
+If using the compose plugin, the following `docker-compose.yml` file is all you need:
+
+```yml
+services:
+  retrom:
+    image: ghcr.io/jmberesford/retrom-service:latest
+    ports:
+      - 5101:5101
+      - 3000:3000 # to access the web client
+    volumes:
+      - /path/to/my/library:/app/library
+      - retrom-config:/app/config/
+      - retrom-data:/app/data/
+
+volumes:
+  retrom-data: # to persist data
+  retrom-config: # to persist config
+```
+
+Run `docker compose up retrom` in the same directory as that file and the server will start up!
+
+---
+
+If you are using docker w/o the compose plugin, the following commands are analogous:
+
+```sh
+docker run --name retrom -d \
+    -p 3000:3000 \
+    -p 5101:5101 \
+    --mount type=volume,target=/app/config \
+    --mount type=volume,target=/app/data \
+    --mount type=bind,src=/path/to/my/library,dst=/app/library \
+    ghcr.io/jmberesford/retrom-service:latest
+```
+
+---
+
+The server should now be running in the background! The web client can be found on port `3000` of the host, and the service itself
+will be accessible on port `5101` for desktop clients to connect to.
+
+Make sure you [download the latest client](https://github.com/JMBeresford/retrom/releases/latest) and then continue to the next step.
+
+## First Time Setup
+
 > [!TIP]
 > After you have completed this guide, you may want to check out the [other docs](.) to
 > configure the rest of your Retrom experience.
-
-## Installation
-
-Follow the [installation instructions](./Installation) first to get Retrom up and running, if you have not already.
-
-## First Time Setup
 
 Once you have your retrom server running, and a client installed locally you can begin setting up your library.
 The first time you open your client, you should be greeted with a setup wizard:
