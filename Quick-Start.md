@@ -6,6 +6,10 @@
 > If you find yourself questioning whether or not you *want* a dedicated server ( or are not familiar with docker )
 > then you probably don't want to bother with setting one up.
 
+> [!TIP]
+> If at any point you feel lost, or get stuck in the guide please reach out for help on Retrom's
+> [discord server](https://discord.gg/tM7VgWXCdZ)!
+
 If you are **not** planning to host a dedicated Retrom server, then you can
 [download the latest client](https://github.com/JMBeresford/retrom/releases/latest) and move straight
 to [first time setup](#first-time-setup)!
