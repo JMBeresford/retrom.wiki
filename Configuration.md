@@ -72,7 +72,11 @@ When in doubt, test your ignore patterns with a tool like [regex101](https://reg
 
 #### Common Recipes
 
-- MacOS users may want to ignore `.DS_Store` files with this ignore filter: `(?i)\.ds_store$`
+MacOS users may want to ignore `.DS_Store` files with this ignore filter:
+
+```regex
+(?i)\.ds_store$
+```
 
 ## IGDB
 
