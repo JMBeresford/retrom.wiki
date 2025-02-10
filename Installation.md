@@ -68,7 +68,7 @@ centralized Retrom server to host their library.
 > The server can be _optionally_ configured via a config file. **The server config can also be
 > managed from the client, which is the recommended approach!**
 >
-> Read more at the [Config Files](./Config-Files#server-config) page
+> Read more at the [Configuration](./Configuration#server-config) page
 
 There are two ways to run the server:
 
