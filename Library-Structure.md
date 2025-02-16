@@ -74,13 +74,14 @@ braces ( e.g. `{library}` ). The following macros are available:
   - All items in the directory will be considered "part of the game"
 - `{gameFile}`: Where single game files will be found
 
-> [!TIP] The Single-File, and Multi-File Games structures could be defined as custom structures like so:
+> [!TIP]
+> The Single-File, and Multi-File Games structures could be defined as custom structures like so:
 >
-> ```
-> // Single-File Games
+> ```sh
+> # Single-File Games
 > {library}/{platform}/{gameFile}
 >
-> // Multi-File Games
+> # Multi-File Games
 > {library}/{platform}/{gameDir}
 > ```
 
@@ -102,11 +103,11 @@ own directories. We could define a custom structure like so:
 
 Then, the following library structure would be valid:
 
-```devicetree
-library/ ( the {library} macro )
-  game_guy/ ( the {platform} macro )
-    usa/ ( our custom {region} macro )
-      plumber_dude.gg ( the {gameFile} macro )
+```bash
+library/ # ( the {library} macro )
+  game_guy/ # ( the {platform} macro )
+    usa/ # ( our custom {region} macro )
+      plumber_dude.gg # ( the {gameFile} macro )
     europe/
       plumber_dude_europe.gg
   game_guy_advance/
@@ -123,4 +124,5 @@ either ignored, or worse, be considered an entry of the wrong kind.
 Use the included generated example in the Client when editing your definition to ensure
 that Retrom expects the same structure you do:
 
-![image](https://github.com/user-attachments/assets/TODO)
+![image](https://github.com/user-attachments/assets/6ce743a9-df41-46cf-87ab-b1c7bb68e16d)
+
