@@ -1,5 +1,12 @@
 ## Installation
 
+Retrom is composed of a server and a client. You can run Retrom in two ways:
+
+- With a dedicated server
+- In standalone mode, where Retrom manages the server for you under the hood
+
+Both of these methods are covered below.
+
 ### No dedicated server needed
 
 > [!TIP]
