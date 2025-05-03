@@ -160,7 +160,7 @@ RETROM_CONFIG=/path/to/your/config.json retrom-service
 # OR
 
 # If you want Retrom to use it's own internal database
-cargo install retrom-service --features embedded-db
+cargo install retrom-service --features embedded_db
 
 # You can then run the service with the following command:
 retrom-service
