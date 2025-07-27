@@ -6,7 +6,7 @@ the [Updating](./Updating) guide.
 
 ### Docker Changes
 
-The web client which was previously exposed on port `3000` is now statically served by the Retrom service under the path `/rest/web`.
+The web client which was previously exposed on port `3000` is now statically served by the Retrom service under the path `/web`.
 
 This means that, assuming your compose file is set up like the following:
 
@@ -19,7 +19,7 @@ services:
       - 3000:3000
 ```
 
-You were likely accessing the web client at `http://localhost:3000/rest/web`, or `http://<your-server-ip>:3000/rest/web`. You should now access the web client at `http://localhost:5101/rest/web` or `http://<your-server-ip>:5101/rest/web` instead, and remove the redundant port binding for port `3000` in your compose file:
+You were likely accessing the web client at `http://localhost:3000/web`, or `http://<your-server-ip>:3000/web`. You should now access the web client at `http://localhost:5101/web` or `http://<your-server-ip>:5101/web` instead, and remove the redundant port binding for port `3000` in your compose file:
 
 ```diff
   services:
@@ -47,7 +47,7 @@ server {
 }
 ```
 
-This will ensure that the Retrom web client is served correctly at `http://your-domain.com/retrom/rest/web`, and the service is accessible at `http://your-domain.com/retrom`.
+This will ensure that the Retrom web client is served correctly at `http://your-domain.com/retrom/web`, and the service is accessible at `http://your-domain.com/retrom`.
 
 ## v0.7.0
 

@@ -75,7 +75,7 @@ docker run --name retrom -d \
 
 The server should now be running in the background! The service itself
 will be accessible on port `5101` for desktop clients to connect to. The
-web client will be accessible at `http://localhost:5101/rest/web` by default.
+web client will be accessible at `http://localhost:5101/web` by default.
 
 Make sure you [download the latest client](https://github.com/JMBeresford/retrom/releases/latest) and then continue to the next step.
 

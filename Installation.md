@@ -128,7 +128,7 @@ volumes:
 You can then run `docker-compose up` in the directory containing your `docker-compose.yml` file to start the service.
 
 The service itself on port `5101`, which can be accessed by any desktop clients, and the
-web client will be accessible at `http://localhost:5101/rest/web` by default.
+web client will be accessible at `http://localhost:5101/web` by default.
 
 ##### Cargo
 
