@@ -4,28 +4,74 @@ the [Updating](./Updating) guide.
 
 ## v0.7.30
 
-Under construction
+### Docker Changes
+
+The web client which was previously exposed on port `3000` is now statically served by the Retrom service under the path `/rest/web`.
+
+This means that, assuming your compose file is set up like the following:
+
+```yml
+services:
+  retrom:
+    image: ghcr.io/jmberesford/retrom-service:latest
+    ports:
+      - 5101:5101
+      - 3000:3000
+```
+
+You were likely accessing the web client at `http://localhost:3000/rest/web`, or `http://<your-server-ip>:3000/rest/web`. You should now access the web client at `http://localhost:5101/rest/web` or `http://<your-server-ip>:5101/rest/web` instead, and remove the redundant port binding for port `3000` in your compose file:
+
+```diff
+  services:
+    retrom:
+      image: ghcr.io/jmberesford/retrom-service:latest
+      ports:
+        - 5101:5101
+-       - 3000:3000 # remove this line
+```
+
+Additionally, you will want to update any reverse proxy configurations to stop using the deprecated port `3000` and instead use the new port `5101` for the Retrom service. If you already have the service port exposed via the proxy, you can already access the web client at the new path. Otherwise, you will need to update your reverse proxy configuration to point to the new port `5101`. For example, if you are using Nginx as a reverse proxy, you would update your configuration like so:
+
+```nginx
+server {
+    listen 80;
+    server_name your-domain.com;
+
+    location /retrom {
+        proxy_pass http://localhost:5101/; # Update to the new port
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+    }
+}
+```
+
+This will ensure that the Retrom web client is served correctly at `http://your-domain.com/retrom/rest/web`, and the service is accessible at `http://your-domain.com/retrom`.
 
 ## v0.7.0
 
 ### Docker Changes
 
 #### Permissions Changes
+
 Retrom now handles docker permissions in a more standard and flexible fashion. If you encounter permissions issues such as
 
 ```
+
 Could not execute usermod, is the container not running as root?
 If rootless mode is enabled, use the --user flag to specify a user with the correct permissions
 for your host system. So long as the user and group IDs are the same in the container as they are
-on the host, you can *probably* ignore resulting permission errors.
+on the host, you can _probably_ ignore resulting permission errors.
 Retrom may not work correctly if the user and group IDs are not set correctly!!!
+
 ```
 
 make sure of the following:
 
-- You are not running the container as a non-root user ( generally, you should omit *any* `user` directives when running the container )
+- You are not running the container as a non-root user ( generally, you should omit _any_ `user` directives when running the container )
   - The container must run as root initially to ensure that file permissions for Retrom's internals are updated and correct
-  - The entrypoint of the container will ultimately run the server as a __non-root__ user, after doing the above
+  - The entrypoint of the container will ultimately run the server as a **non-root** user, after doing the above
 - If you have bind-mounted volumes that have certain restrictions on your host machine, make sure you pass env vars `PUID` and `PGID` to make the server run under those id's ( see example below )
 
 For example, if your library folder `/my/library` on your host machine ( let's assume a unix system here ) is only accessible by your current user:
@@ -51,8 +97,8 @@ services:
       - /my/library:/app/library
 ```
 
-
 #### Volume Changes
+
 The directory for the embedded database in the retrom Docker container has changed from `/app/data` to `/app/data/db`.
 This was done in order to better organize the data directory and because the DB requires specific permissions on its own directory. For those
 using the embedded DB prior to this version, you may notice that your data has been "lost". You can follow these steps to ensure that you
