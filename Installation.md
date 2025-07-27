@@ -113,7 +113,6 @@ services:
     image: ghcr.io/jmberesford/retrom-service:latest
     ports:
       - 5101:5101
-      - 3000:3000 # to access the web client
     volumes:
       - /home/minecraft_steve/library1:/app/library1 # {directory containing your first library}:{path in container}
       - /home/minecraft_steve/library2:/app/library2 # {directory containing your second library}:path in container
@@ -128,7 +127,8 @@ volumes:
 
 You can then run `docker-compose up` in the directory containing your `docker-compose.yml` file to start the service.
 
-The web client will be accessible at port `3000`, and the service itself on port `5101` -- which can be accessed by any desktop clients.
+The service itself on port `5101`, which can be accessed by any desktop clients, and the
+web client will be accessible at `http://localhost:5101/rest/web` by default.
 
 ##### Cargo
 

@@ -10,7 +10,7 @@ Both of these methods are covered below.
 ### No dedicated server needed
 
 > [!TIP]
-> If you find yourself questioning whether or not you *want* a dedicated server ( or are not familiar with docker )
+> If you find yourself questioning whether or not you _want_ a dedicated server ( or are not familiar with docker )
 > then you probably don't want to bother with setting one up.
 
 > [!TIP]
@@ -24,7 +24,7 @@ to [first time setup](#first-time-setup)!
 ### Using a dedicated server
 
 If you **do** plan to host a dedicated Retrom server, you should probably refer to the [installation instructions](./Installation)
-for more detailed instructions. This quick start guide will be showcasing the simplest possible setup using *docker*, which should
+for more detailed instructions. This quick start guide will be showcasing the simplest possible setup using _docker_, which should
 serve most people just fine!
 
 #### Prerequisites
@@ -43,12 +43,14 @@ services:
     image: ghcr.io/jmberesford/retrom-service:latest
     ports:
       - 5101:5101
-      - 3000:3000 # to access the web client
     volumes:
       - /path/to/my/library:/app/library
       - retrom-config:/app/config/
       - retrom-data:/app/data/
 
+# anonymous volumes to persist data and config, or you can
+# optionally bind mount these to a specific path on your host
+# like done for the library directory above
 volumes:
   retrom-data: # to persist data
   retrom-config: # to persist config
@@ -62,7 +64,6 @@ If you are using docker w/o the compose plugin, the following commands are analo
 
 ```sh
 docker run --name retrom -d \
-    -p 3000:3000 \
     -p 5101:5101 \
     --mount type=volume,target=/app/config \
     --mount type=volume,target=/app/data \
@@ -72,8 +73,9 @@ docker run --name retrom -d \
 
 ---
 
-The server should now be running in the background! The web client can be found on port `3000` of the host, and the service itself
-will be accessible on port `5101` for desktop clients to connect to.
+The server should now be running in the background! The service itself
+will be accessible on port `5101` for desktop clients to connect to. The
+web client will be accessible at `http://localhost:5101/rest/web` by default.
 
 Make sure you [download the latest client](https://github.com/JMBeresford/retrom/releases/latest) and then continue to the next step.
 
