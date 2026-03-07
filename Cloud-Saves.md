@@ -17,7 +17,7 @@ overlay.
 
 Both save data and save states are in the 'Game Options' sub-menu:
 
-![in-game overlay](TBC)
+<img alt="in-game overlay" src="https://github.com/user-attachments/assets/cf9ed480-4853-4e42-91fb-d8282a388d8c" />
 
 ## Standalone Emulators
 
@@ -25,7 +25,7 @@ Retrom can also manage save data for standalone emulators. This is done by
 pointing Retrom to the save data directory for the emulator in question.
 This can be done in the `Emulators > Manage Emulators` menu item in the `Local Paths` tab:
 
-![manage emulators](TBC)
+<img alt="manage emulators" src="https://github.com/user-attachments/assets/07d3ad7b-a3f9-4fc1-80aa-5815e45697a8" />
 
 ### Example: PCSX2
 
@@ -37,14 +37,16 @@ in the following menus:
 
 Go to the `Settings > Memory Cards` menu to find where PCSX2 stores memory card files:
 
-![pcsx2 memory card settings](TBC)
+<img alt="mem card settings" src="https://github.com/user-attachments/assets/aa42e0f0-6257-42e8-8406-433fc23f91bc" />
+
 
 #### Save States
 
 Go to the `Settings > Folders` menu and look for the `Save States Directory` option
 to find where PCSX2 stores save states:
 
-![pcsx2 save state settings](TBC)
+<img alt="save states directory" src="https://github.com/user-attachments/assets/6c82e033-f9b4-4d24-9eed-e07fc22bdc7d" />
+
 
 #### Configuring Retrom
 
@@ -59,16 +61,19 @@ To do this, open the `Emulators > Manage Emulators` menu item, select the PCSX2 
 and go to the `Local Paths` tab. Then, add the paths for both the memory card files and
 save states:
 
-![pcsx2 local paths](TBC)
+<img alt="pcsx2 local paths" src="https://github.com/user-attachments/assets/f273e7a5-cb6e-4e2a-b02c-87dcc7de19c9" />
+
 
 Once you've added the paths, Retrom will automatically sync the save data to the server
 whenever you play a game with PCSX2 via Retrom. You can see information about the cloud
 saves and save states in any game's detail page, assuming it is configured to use PCSX2
 as its emulator:
 
-![pcsx2 game details](TBC)
+<img alt="game details" src="https://github.com/user-attachments/assets/4c20c366-3ef5-4b56-9a1e-d0254b36d914" />
+
 
 You can also see the backups for both save data and save states in the details page, and
 you can elect to restore from a given backup if you wish:
 
-![pcsx2 backups](TBC)
+<img alt="backups" src="https://github.com/user-attachments/assets/388df568-3ff1-4a9d-a369-b7e9a3a83941" />
+
