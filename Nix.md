@@ -20,7 +20,10 @@ You can try Retrom without any configuration using the Nix CLI:
 Try the retrom desktop application with
 
 ```sh
-nix run github:JMBeresford/retrom#retrom
+nix run github:JMBeresford/retrom/latest#retrom
+
+# Or, for a specific version (e.g. 0.8.0):
+nix run github:JMBeresford/retrom/v0.8.0#retrom
 ```
 
 ---
@@ -38,7 +41,7 @@ Add Retrom as an input in your `flake.nix`:
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
     retrom = {
-      url = "github:JMBeresford/retrom";
+      url = "github:JMBeresford/retrom/latest";
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };
@@ -141,7 +144,7 @@ Add Retrom as an input in your `flake.nix`:
   inputs = {
     home-manager.url = "github:nix-community/home-manager";
     retrom = {
-      url = "github:JMBeresford/retrom";
+      url = "github:JMBeresford/retrom/latest";
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };
