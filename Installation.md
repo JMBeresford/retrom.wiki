@@ -61,7 +61,7 @@ centralized Retrom server to host their library.
 >
 > - A game library that is organized in [a way that Retrom can understand](./Library-Structure)
 > - API keys for [metadata providers](./Metadata-Providers) (optional, but required for metadata)
-> - Docker + Docker Compose (optional, but recommended), OR [Cargo](https://crates.io/)
+> - Docker (required) + Docker Compose (optional, but recommended)
 > - A PostgreSQL database (optional, if you want to bring your own)
 
 > [!TIP]
@@ -78,10 +78,9 @@ The recommended way to run the server is via Docker. This ensures that everythin
 and that you have a consistent environment. This method also comes with the added benefit of a built-in
 web client. This allows you to access and manage your library from literally any device with a browser.
 
-2. [Cargo](#cargo)
+2. Build from source
 
-Alternatively, you can run the server via Cargo. This method is only recommended for those who
-do not want to use Docker _and_ are comfortable using command-line tools.
+Alternatively, you can build the service binary from source via `cargo`. Documentation for this not currently available, but for those who are comfortable w/ `cargo` or software development in general can likely explore the various READMEs and dev-related files to get an idea of how to do this. **Feel free to open a PR with proposed documentation for this, if official docs are still not yet written.**
 
 ##### Docker
 
@@ -130,42 +129,6 @@ You can then run `docker-compose up` in the directory containing your `docker-co
 The service itself on port `5101`, which can be accessed by any desktop clients, and the
 web client will be accessible at `http://localhost:5101/` or `http://localhost:5101/web`
 by default.
-
-##### Cargo
-
-The Retrom Service is also available via Cargo. Installing via cargo will build the binary on your system, so you will need
-to have the Rust toolchain installed. This means you can run the service without Docker, and you can run it on any platform
-that Rust ( and Retrom's dependency list ) supports.
-
-It is suggested to use [rustup](https://rustup.rs/) to install the Rust toolchain. You will also need to make sure you have
-some dependencies installed on your system:
-
-- `libssl` (or equivalent for your system)
-- `libpq` (or equivalent for your system)
-- `libprotobuf` (or equivalent for your system)
-
-> [!CAUTION]
-> You will not find support for these dependencies in this guide, as they are system-specific. Please refer to your
-> system's package manager or the internet for help with installing these dependencies. If you do not know how
-> to install these dependencies, you should use the [Docker](#docker-recommended) method instead.
-
-If the pre-requisites are met, you can install Retrom via Cargo with the following command:
-
-```sh
-# If you have a config file, and are using a pre-existing database
-cargo install retrom-service
-
-# You can then run the service with the following command:
-RETROM_CONFIG=/path/to/your/config.json retrom-service
-
-# OR
-
-# If you want Retrom to use it's own internal database
-cargo install retrom-service --features embedded_db
-
-# You can then run the service with the following command:
-retrom-service
-```
 
 #### Client
 
